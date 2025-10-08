@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    let { data, error } = await supabase.auth.signInWithPassword({
+    const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
