@@ -1067,31 +1067,14 @@ export default function AdminPage() {
       setConversations(ids);
 
       try {
-        // const res = await fetch("/api/users");
-        // const json = await res.json();
-
-        // const map: Record<string, string> = {};
-        // json.users?.forEach((u: any) => {
-        //   map[u.id] = u.user_metadata?.name || u.email || "Unknown User";
-        // });
-        // setUserMap(map);
-
         const res = await fetch("/api/users");
-const json = await res.json();
+        const json = await res.json();
 
-const map: Record<string, string> = {};
-json.users?.forEach((u: any) => {
-  // ✅ Prefer name from user_metadata
-  const displayName =
-    u.user_metadata?.name ||
-    (u.email ? u.email.split("@")[0] : null) || // fallback: email prefix
-    "User";
-
-  map[u.id] = displayName;
-});
-
-setUserMap(map);
-
+        const map: Record<string, string> = {};
+        json.users?.forEach((u: any) => {
+          map[u.id] = u.user_metadata?.name || u.email || "Unknown User";
+        });
+        setUserMap(map);
       } catch (err) {
         console.error("Error fetching user map:", err);
       }
