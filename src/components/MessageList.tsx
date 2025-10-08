@@ -27,12 +27,12 @@ export default function MessageList({ messages = [], meId }: Props) {
         return (
           <div key={msg.id} className={`flex ${isMe ? "justify-end" : "justify-start"}`}>
             <div
-              className={`max-w-[70%] px-3 py-2 rounded-lg text-sm ${
+              className={`max-w-[70%] px-2 py-1 rounded-lg text-sm ${
                 isMe ? "bg-blue-600 text-white" : "bg-gray-200 text-black"
               }`}
             >
               <div>{msg.content}</div>
-              <div className="text-[10px] text-gray-500 mt-1">
+              <div className="text-[10px] text-gray-900 ">
                 {new Date(msg.created_at).toLocaleTimeString([], {
                   hour: "2-digit",
                   minute: "2-digit",

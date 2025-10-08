@@ -50,7 +50,7 @@ const mutation = useMutation({
 })
   return (
     <>
-    <form action="" onSubmit={handleSubmit(onSubmit)} className="bg-black lg:w-[40%] w-full p-2  mx-auto rounded-xl space-y-4">
+    <form action="" onSubmit={handleSubmit(onSubmit)} className="bg-gray-300 lg:w-[40%] w-full p-2  mx-auto rounded-xl space-y-4">
         <CustomInput
         name="email"
         label="Email"

@@ -13,12 +13,12 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    let { data, error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
         data: {
-          name,
+          name:name
         },
       },
     });
